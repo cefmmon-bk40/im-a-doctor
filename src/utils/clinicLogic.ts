@@ -27,7 +27,7 @@ const FRENCH_SHORT_MONTHS = [
 ] as const;
 
 export const DEFAULT_CLINIC_CONFIG: ClinicConfig = {
-  name: 'Clinique El Yasmine',
+  name: 'Cabinet Médical',
   type: 'laser',
   city: 'Hydra, Alger',
   phone: '0550 42 18 90',

@@ -1,5 +1,5 @@
 {
-  "name": "Clinique El Yasmine — Prise de Rendez-vous Médical & Esthétique",
+  "name": "Cabinet Médical — Prise de Rendez-vous en Ligne",
   "description": "Plateforme de prise de rendez-vous médicaux, dentaires, dermatologiques et esthétiques en Algérie avec espace secrétariat intégré.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]

@@ -15,7 +15,7 @@ import type { Appointment } from '../types/clinic';
 
 test('parseClinicConfigFromSearch parses defaults and overrides correctly', () => {
   const defaultCfg = parseClinicConfigFromSearch('');
-  assert.equal(defaultCfg.name, 'Clinique El Yasmine');
+  assert.equal(defaultCfg.name, 'Cabinet Médical');
   assert.equal(defaultCfg.type, 'laser');
   assert.equal(defaultCfg.city, 'Hydra, Alger');
   assert.equal(defaultCfg.phone, '0550 42 18 90');
@@ -123,7 +123,7 @@ test('WhatsApp automation URLs include encoded patient details and 213 number', 
   const reminderUrl = buildReceptionReminderWhatsAppUrl({
     patientPhone: '0550 42 18 90',
     patientName: 'Amel Benali',
-    clinicName: 'Clinique El Yasmine',
+    clinicName: 'Cabinet Médical',
     dateLabel: "Aujourd'hui",
     time: '10:00',
     serviceTitle: 'Visage complet',
@@ -135,7 +135,7 @@ test('WhatsApp automation URLs include encoded patient details and 213 number', 
   const gpsUrl = buildReceptionGpsWhatsAppUrl({
     patientPhone: '0661 88 99 00',
     patientName: 'Yacine Khelifi',
-    clinicName: 'Clinique El Yasmine',
+    clinicName: 'Cabinet Médical',
     clinicCity: 'Hydra, Alger',
     hoursLabel: 'Sam - Jeu : 08h30 - 17h30',
   });

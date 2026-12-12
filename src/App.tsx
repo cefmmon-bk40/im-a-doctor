@@ -7,6 +7,7 @@ import {
   parseClinicConfigFromSearch,
   saveStoredAppointments,
 } from './utils/clinicLogic';
+import { generateMetadata } from './utils/metadata';
 import { AgencySwitcherBar } from './components/AgencySwitcherBar';
 import { Header } from './components/Header';
 import { HeroSection } from './components/HeroSection';
@@ -36,10 +37,20 @@ export default function App() {
   const profile = VERTICAL_PROFILES[config.type];
   const { theme } = profile;
 
-  // Keep document title in sync with active clinic name
+  // Keep document title and og:title in sync with URL ?clinic parameter
   useEffect(() => {
-    document.title = `${config.name} — ${theme.specialtyTitle}`;
-  }, [config.name, theme.specialtyTitle]);
+    const params =
+      typeof window !== 'undefined' ? new URLSearchParams(window.location.search) : null;
+    const clinicParam = params?.get('clinic') ?? params?.get('name') ?? undefined;
+    const meta = generateMetadata({
+      searchParams: { clinic: clinicParam },
+    });
+    document.title = meta.title;
+    const ogTitleEl = document.querySelector('meta[property="og:title"]');
+    if (ogTitleEl) {
+      ogTitleEl.setAttribute('content', meta.openGraph.title);
+    }
+  }, [config.name]);
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
